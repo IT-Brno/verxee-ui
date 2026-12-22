@@ -19,7 +19,7 @@ addEventListener('DOMContentLoaded', function () {
   if (/[?&]vx_sso=ok/.test(location.search)) try { sessionStorage.setItem('demo-user', '1'); } catch (e) {}
   VerxeeUI.app({
     brand: { name: 'Orders', icon: 'shopping-cart' },
-    hub: { origin: [location.origin, 'http://localhost:8765', 'https://alba-rosa.cz'] }, // hubs allowed to frame and talk to this app
+    hub: { origin: [location.origin, 'http://localhost:8765', 'https://hub.brnenskaburzoazie.cz'] }, // hubs allowed to frame and talk to this app
     auth: {
       session: function () { var on = false; try { on = !!sessionStorage.getItem('demo-user'); } catch (e) {} return Promise.resolve(on ? demoUser : null); },
       logout: function () { try { sessionStorage.removeItem('demo-user'); } catch (e) {} return Promise.resolve(); },

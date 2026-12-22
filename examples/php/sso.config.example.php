@@ -2,12 +2,12 @@
 // Copy to sso.config.php (keep it OUT of git and out of the auto-deploy), fill in the secrets.
 return [
     'providers' => [
-        // Alba Rosa Hub — register the app in the hub first; it gives you client_id + client_secret.
+        // BB Hub — register the app in the hub first; it gives you client_id + client_secret.
         'hub' => [
-            'issuer' => 'https://alba-rosa.cz/hub',
+            'issuer' => 'https://hub.brnenskaburzoazie.cz',
             'client_id' => 'my-app',
             'client_secret' => 'from-the-hub',
-            'label' => 'Alba Rosa Hub',
+            'label' => 'BB Hub',
         ],
         // Google — console.cloud.google.com → APIs & Services → Credentials → OAuth client (Web application).
         'google' => [

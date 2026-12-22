@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * Verxee SSO — OpenID Connect sign-in for PHP apps ("Sign in with Alba Rosa Hub", "Sign in with Google", any OIDC provider).
+ * Verxee SSO — OpenID Connect sign-in for PHP apps ("Sign in with BB Hub", "Sign in with Google", any OIDC provider).
  *
  * One file, no dependencies (PHP 8.1+, ext-openssl, ext-curl). Authorization code flow + PKCE S256, state, nonce,
  * RS256 id_token verified against the provider's JWKS. The app keeps its own users and roles; the provider only
@@ -17,7 +17,7 @@ declare(strict_types=1);
  * Errors throw VerxeeSsoError; ->reason is machine-readable ('login_required' for a failed silent sign-in),
  * ->getMessage() is safe to show to people. See docs/sso.html.
  *
- * Alba Rosa Hub extras (1.1, hub v1.7+):
+ * BB Hub extras (1.1, hub v1.7+):
  *   $id = $sso->passwordLogin('hub', $email, $password);    // the app's own sign-in form, checked against the hub password
  *   $ev = $sso->provisioning('hub', $_POST['token']);        // the hub creates / switches off accounts (POST to your provision URL)
  *   $gt = $sso->googleToken('hub', $id['sub'], ['calendar']); // Google access token of that person, from the hub
@@ -173,7 +173,7 @@ final class VerxeeSso
         ];
     }
 
-    // ───────────────────────── Alba Rosa Hub extras ─────────────────────────
+    // ───────────────────────── BB Hub extras ─────────────────────────
 
     /**
      * The app's own e-mail + password form, checked against the HUB password (one password everywhere, nothing copied).
@@ -280,9 +280,9 @@ final class VerxeeSso
 
     /**
      * Start the PHP session with safe cookie flags.
-     * $crossSiteFrame = true when the app is on ANOTHER site than the hub (e.g. accom.ubysys.tech inside alba-rosa.cz/hub):
+     * $crossSiteFrame = true when the app is on ANOTHER site than the hub (e.g. accom.ubysys.tech inside hub.brnenskaburzoazie.cz):
      * then the cookie must be SameSite=None; Secure; Partitioned or browsers drop it inside the iframe.
-     * Same site (alba-rosa.cz/app inside alba-rosa.cz/hub) keeps the default SameSite=Lax.
+     * Same site (alba-rosa.cz/app inside hub.brnenskaburzoazie.cz) keeps the default SameSite=Lax.
      */
     public static function sessionStart(string $name = 'VXSESSID', bool $crossSiteFrame = false, string $path = '/'): void
     {

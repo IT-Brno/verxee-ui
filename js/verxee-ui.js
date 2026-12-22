@@ -417,7 +417,7 @@
   function logout(reason) { if (authCtl) return authCtl.logout(reason); }
 
   // ═══════════════════════════════════════════
-  // HUB — the app runs inside a hub (e.g. alba-rosa.cz/hub) as an iframe. postMessage bridge, origin-checked both ways.
+  // HUB — the app runs inside a hub (e.g. hub.brnenskaburzoazie.cz) as an iframe. postMessage bridge, origin-checked both ways.
   // App → hub: ready, title, route, badge, login-required, logout. Hub → app: hello, theme, logout, navigate.
   // ═══════════════════════════════════════════
   var hubCfg = null, hubOn = {}, hubQueue = [], hubLive = false;
@@ -442,7 +442,7 @@
   var hub = {
     get embedded() { return hubLive; },
     get origin() { return hubLive ? hubCfg.target : null; },
-    // connect({ origin: 'https://alba-rosa.cz' | [...], topbar: 'compact' | 'hidden' | 'keep', title, logoutUrl })
+    // connect({ origin: 'https://hub.brnenskaburzoazie.cz' | [...], topbar: 'compact' | 'hidden' | 'keep', title, logoutUrl })
     // Works on its own too (plain PHP pages): include verxee-ui.js and call VerxeeUI.hub.connect({...}).
     connect: function (o) {
       if (hubCfg || !inFrame()) return hub;
@@ -475,7 +475,7 @@
   // ── Single sign-on providers for the sign-in screen ──
   // Your server does the OpenID Connect work (server/php/VerxeeSso.php). The browser only navigates to `ssoUrl`.
   var PROVIDERS = {
-    hub: { label: 'Sign in with Alba Rosa Hub', icon: 'circles-relation', hub: true },
+    hub: { label: 'Sign in with BB Hub', icon: 'circles-relation', hub: true },
     google: { label: 'Sign in with Google', icon: 'brand-google', frameable: false } // Google refuses to load inside iframes
   };
   function providerList(A) {

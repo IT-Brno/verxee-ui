@@ -1,6 +1,6 @@
 # Shared sign-in through the hub — phase 3
 
-Apps of the family sign people in through **one hub** (OpenID Connect provider at `https://alba-rosa.cz/hub`) and run inside it as iframes. Full guide: `docs/sso.html`.
+Apps of the family sign people in through **one hub** (OpenID Connect provider at `https://hub.brnenskaburzoazie.cz`) and run inside it as iframes. Full guide: `docs/sso.html`.
 Back to [`AGENTS.md`](../AGENTS.md). Gates for this work: `vx-security`, `vx-tester`.
 
 ## Rules
@@ -10,9 +10,9 @@ Back to [`AGENTS.md`](../AGENTS.md). Gates for this work: `vx-security`, `vx-tes
 3. **Secrets never in git.** `sso.config.php` (client secret) is in `.gitignore`, protected in the deploy (`.github/deploy.json` → `protect`) and kept by the updater. Put it on each server once by hand. Without it SSO is fully off (no button, `sso.php` → 404).
 4. **2FA still applies.** Signing in through the hub goes through the same 2FA step as a password sign-in.
 5. **Embedding:** on app pages send `Content-Security-Policy: frame-ancestors 'self' https://alba-rosa.cz` (and remove `X-Frame-Options: DENY` there; keep `DENY` on the API). Session cookie `SameSite=Lax` (`VerxeeSso::sessionStart()`). Apps on another domain — every company installation — use `crossSiteFrame: true`.
-6. **Front end:** `app({ hub: { origin: 'https://alba-rosa.cz' }, auth: { providers: ['hub', 'google'] } })`; on plain PHP pages `js/hub-bridge.js` or `VerxeeUI.hub.connect({...})`.
+6. **Front end:** `app({ hub: { origin: 'https://hub.brnenskaburzoazie.cz' }, auth: { providers: ['hub', 'google'] } })`; on plain PHP pages `js/hub-bridge.js` or `VerxeeUI.hub.connect({...})`.
 7. **Do not lock people out.** Keep the old login until the hub login is verified for every role in production; remove it in a separate version. Ask the owner before deleting any accounts or passwords.
-8. **Version it.** The migration gets its own version and changelog entry ("Sign in with Alba Rosa Hub").
+8. **Version it.** The migration gets its own version and changelog entry ("Sign in with BB Hub").
 
 ## What the gates check
 

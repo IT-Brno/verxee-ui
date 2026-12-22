@@ -1,6 +1,6 @@
 /*! Verxee UI hub bridge | MIT | github.com/IT-Brno/verxee-ui
- * Standalone (no Verxee UI needed) for server-rendered apps that run inside a hub (e.g. alba-rosa.cz/hub).
- *   <script src="hub-bridge.js" data-hub="https://alba-rosa.cz" data-logout="logout.php" defer></script>
+ * Standalone (no Verxee UI needed) for server-rendered apps that run inside a hub (e.g. hub.brnenskaburzoazie.cz).
+ *   <script src="hub-bridge.js" data-hub="https://hub.brnenskaburzoazie.cz" data-logout="logout.php" defer></script>
  * Optional: data-login-required on the tag (sign-in page after a failed silent sign-in) tells the hub to sign the person in;
  * data-title="…" overrides the title sent to the hub. API: window.VerxeeHub.post(type, data), .setBadge(n), .setTitle(t).
  * Messages are { vx: 1, type, … } with an explicit target origin; incoming ones are checked against data-hub.

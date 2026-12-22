@@ -41,7 +41,7 @@ const shell = VerxeeUI.app({
   page: [ { type: 'heading', title: 'Dashboard' }, { type: 'stats', items: [{ label: 'Orders', value: 128 }] } ],
   auth: { /* section 6 — phase 3 */ },
   rolePreview: { /* role-preview.md — phase 1 */ },
-  hub: { origin: 'https://alba-rosa.cz' } // hub-sso.md
+  hub: { origin: 'https://hub.brnenskaburzoazie.cz' } // hub-sso.md
 });
 
 shell.setPage([...]);  shell.setSidebar([...]);  shell.setTopbar({...});

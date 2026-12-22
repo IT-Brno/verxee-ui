@@ -56,7 +56,7 @@ VerxeeUI.app({
 
 Sign-in screen, sign-out, 2FA step, session expiry, permissions and the same *blocks* in topbar, sidebar and page — see [Blocks](https://it-brno.github.io/verxee-ui/docs/blocks.html), [Login & sessions](https://it-brno.github.io/verxee-ui/docs/authentication.html) and [Security](https://it-brno.github.io/verxee-ui/docs/security.html). The UI is secure by construction (sanitized HTML, CSP-safe, CSRF-aware), but authentication itself is enforced by **your server**; `examples/server.mjs` is a reference implementation.
 
-**One sign-in for many apps:** `app({ hub: { origin: 'https://alba-rosa.cz' }, auth: { providers: ['hub', 'google'] } })` — inside the hub the app signs in silently, outside it shows *Sign in with Alba Rosa Hub / Google*. Server side: `server/php/VerxeeSso.php` (OpenID Connect, no dependencies). See [Hub & single sign-on](https://it-brno.github.io/verxee-ui/docs/sso.html).
+**One sign-in for many apps:** `app({ hub: { origin: 'https://hub.brnenskaburzoazie.cz' }, auth: { providers: ['hub', 'google'] } })` — inside the hub the app signs in silently, outside it shows *Sign in with BB Hub / Google*. Server side: `server/php/VerxeeSso.php` (OpenID Connect, no dependencies). See [Hub & single sign-on](https://it-brno.github.io/verxee-ui/docs/sso.html).
 
 **Test roles without signing in:** `app({ rolePreview: { initial: 'admin', roles: { admin: { label: 'Admin', permissions: ['*'] }, viewer: { label: 'Viewer', permissions: ['orders.view'] } } } })` puts a role dropdown in the topbar — pick a role and the whole UI re-renders as that role. First versions of every app should use this; see [AGENTS.md](AGENTS.md).
 
