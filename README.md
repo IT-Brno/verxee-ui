@@ -1,4 +1,16 @@
+<p align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:2563EB,100:111827&height=210&section=header&text=Verxee%20UI&fontSize=48&fontAlignY=38&fontColor=ffffff&desc=Admin%20design%20system&descAlignY=60&descSize=16&animation=fadeIn" alt="Verxee UI" width="100%"/>
+</p>
+
 # Verxee UI
+
+> Neutral greys, one blue accent and a proper dark mode for admin apps, on top of CoreUI 5.
+
+🌐 **Live:** https://it-brno.github.io/verxee-ui/  
+📂 **Collection:** IT Brno  
+👤 **Author:** [@jurapascal](https://github.com/jurapascal)
+
+---
 
 A small, open-source **admin design system** in the Linear / Vercel spirit: neutral greys, one blue accent,
 tight 4 px spacing grid, 12 px card radius, Inter, and a proper dark mode. It is a skin on top of
